@@ -26,6 +26,7 @@ Registro único de dudas: las que ya había con la empresa y las que vayan surgi
 | 18 | 2026-12-19 | Empresa | ¿Interesa un registro de pacientes denegados, para no tener que reevaluar a alguien que vuelve a pedir plaza a los 2 meses? | No en V1. Habría que valorar el impacto RGPD de guardar datos de alguien denegado. |
 | 19 | 2026-12-19 | Tutor | Idioma del README y licencia del repositorio. | Provisional: README en español, sin licencia. |
 | 20 | 2026-12-19 | Tutor | ¿Hay algún estándar para el flujo de git (ramas, pull requests o merge local)? | Provisional: ramas `feature/...` y merge local en `main`. |
+| 21 | 2026-12-20 | Empresa | ¿Se puede mencionar el nombre de la empresa en el repositorio público? | Provisional: no; el proyecto usa el nombre genérico `rehab`. |
 
 ## Resueltas
 
