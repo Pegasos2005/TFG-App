@@ -1,0 +1,4 @@
+# rustup reads this file and uses (and installs if needed) this toolchain inside backend/.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]
