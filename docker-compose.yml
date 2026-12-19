@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:18
+    env_file: .env
+    ports:
+      - "127.0.0.1:5432:5432" # only reachable from this machine
+    volumes:
+      # Since PostgreSQL 18 the image keeps its data under a versioned subfolder,
+      # so the volume is mounted on the parent directory.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
