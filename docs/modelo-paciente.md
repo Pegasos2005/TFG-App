@@ -13,7 +13,7 @@ Lista de campos dada por el autor (diciembre de 2026). Los tipos son orientativo
 | alergias | texto | Dato de salud. |
 | fechaEntrada | fecha | |
 | fechaSalida | fecha | Puede quedarse varias semanas. |
-| programa | texto | Nombre del plan. Por ahora texto a mano; en el futuro, referencia al plan **(pendiente de confirmar)**. |
+| plan | referencia al plan | Plan de la estancia. Es una referencia a la tabla de planes, necesaria para garantizar el cupo. |
 | hotel | texto | |
 | nombreFamiliar | texto | Contacto de emergencia. |
 | telefonoFamiliar | texto | |

@@ -11,15 +11,21 @@ Registro único de dudas: las que ya había con la empresa y las que vayan surgi
 
 | Nº | Fecha | Para | Duda | Notas |
 |---|---|---|---|---|
-| 2 | 2026-12-16 | Empresa | Nombres reales de los planes. | En maquetas y seeds se usan nombres inventados. |
+| 2 | 2026-12-16 | Empresa | Nombres reales de los planes. | En los datos de prueba se usan 8 planes inventados. |
 | 3 | 2026-12-16 | Empresa | ¿Más idiomas aparte de sueco y español? | |
 | 5 | 2026-12-16 | Empresa | ¿Cuánto tiempo tras la estancia se borran PDFs, fotos y mensajes? | |
 | 6 | 2026-12-16 | Empresa (protección de datos) | Plazo de conservación de los datos médicos. | Mín. 10 años; el RGPD no permite "para siempre" sin justificación. |
 | 7 | 2026-12-16 | Empresa | Qué campos exactos del paciente puede ver el fisio. | Provisional en `modelo-paciente.md`. |
 | 8 | 2026-12-16 | Empresa | Qué cambios quieren respecto a su web como referencia de diseño. | |
 | 9 | 2026-12-16 | Empresa | ¿Tienen proveedor de hosting? Si no, ¿aceptan pagar un VPS en la UE? | Opciones: OVH, Hetzner, Lightsail Frankfurt. |
-| 11 | 2026-12-16 | Autor | Confirmación final del stack (Rust Axum + SQLx + PostgreSQL, Angular PWA). | Docker Compose y estructura del repo ya aceptados. |
 | 12 | 2026-12-16 | Autor / empresa | Proveedores de SMS (46elks propuesto) y de email transaccional. | |
+| 14 | 2026-12-19 | Empresa | ¿Qué días entran y salen los pacientes? | Parece que pueden llegar en jueves; se puede registrar como miércoles. Provisional: un paciente ocupa la semana entera en cada sesión en la que esté al menos un día. |
+| 15 | 2026-12-19 | Empresa | ¿Un paciente puede tener varias estancias? | Provisional: no, una ficha = una estancia. |
+| 16 | 2026-12-19 | Empresa | ¿Un paciente puede cambiar de plan a mitad de estancia? | Provisional: no. |
+| 17 | 2026-12-19 | Empresa | ¿Ocupa plaza un paciente pendiente de aprobación? | Provisional: sí. Si se deniega, se borra la ficha y se libera la plaza. |
+| 18 | 2026-12-19 | Empresa | ¿Interesa un registro de pacientes denegados, para no tener que reevaluar a alguien que vuelve a pedir plaza a los 2 meses? | No en V1. Habría que valorar el impacto RGPD de guardar datos de alguien denegado. |
+| 19 | 2026-12-19 | Tutor | Idioma del README y licencia del repositorio. | Provisional: README en español, sin licencia. |
+| 20 | 2026-12-19 | Tutor | ¿Hay algún estándar para el flujo de git (ramas, pull requests o merge local)? | Provisional: ramas `feature/...` y merge local en `main`. |
 
 ## Resueltas
 
@@ -29,3 +35,4 @@ Registro único de dudas: las que ya había con la empresa y las que vayan surgi
 | 4 | 2026-12-17 | Acceso de pacientes y coste de los SMS. | Contraseña + passkey al activar la cuenta; recuperación por SMS; los SMS los paga la empresa. |
 | 10 | 2026-12-17 | ¿Importar los Excel actuales? | Fuera de la V1; solo si sobra tiempo. |
 | 13 | 2026-12-17 | Zona horaria. | Se guarda en UTC. Horas del centro (llegadas, sesiones) en hora canaria; marcas de tiempo de mensajes en la hora local del dispositivo del paciente. |
+| 11 | 2026-12-19 | Confirmación final del stack. | Confirmado: Rust + Axum + SQLx + PostgreSQL, Angular PWA, Docker Compose. |

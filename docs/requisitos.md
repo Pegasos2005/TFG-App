@@ -16,20 +16,23 @@ Resumen vivo de lo hablado con la empresa (diciembre de 2026). Lo marcado **(pen
 
 | Rol | Puede |
 |---|---|
-| Admin | Dar de alta empleados y asignar roles. Ver el registro de actividad. |
+| Admin | Todo lo que puede recepción, más un apartado para gestionar empleados (alta, rol, reinicio del 2FA) y ver el registro de actividad. |
 | Recepción | Ver y editar todo salvo perfiles de empleados. Alta de pacientes. Ver ocupación de sesiones y nº de pacientes por plan. Apuntar estado y fecha de aprobación de la ficha (psicólogo y fisio). Enviar mensajes. |
 | Fisio | Ver sesiones, planes y clientes. Ver parte de los datos del cliente, sin editarlos (campos exactos **pendientes de confirmar**). Crear planes de ejercicios en PDF. Enviar mensajes. |
 | Paciente | Iniciar sesión. Ver la información de su estancia (mensajes con vuelos, hotel, eventos), sus planes en PDF y su perfil. |
 
 - Cada empleado tiene cuenta propia (auditoría de quién hace qué).
+- Cada persona tiene un único rol.
 - No hay rol de psicólogo: recepción le manda los datos por fuera y apunta si acepta o deniega.
 
 ## Sesiones y planes
 
 - Una **sesión** es una semana de miércoles a martes.
 - Cada sesión tiene **planes**, cada uno con un nº de plazas. Las plazas cambian cada ~2 meses según el personal, y las reservas se hacen con meses de antelación.
-- Un plan es solo un nombre para clasificar clientes. Nombres reales **(pendientes de confirmar)**; en maquetas se usan nombres inventados.
-- Un paciente pertenece a un plan. Puede quedarse varias semanas (fechaEntrada / fechaSalida).
+- Un plan es solo un nombre para clasificar clientes. Nombres reales **(pendientes de confirmar)**; en desarrollo se usan 8 planes inventados.
+- Un paciente pertenece a un único plan durante toda su estancia (provisional, duda 16). Puede quedarse varias semanas (fechaEntrada / fechaSalida).
+- Un paciente ocupa una plaza en cada sesión en la que esté al menos un día, aunque sea uno solo (provisional, duda 14).
+- Un paciente pendiente de aprobación ya ocupa plaza. Si se deniega, se borra su ficha y la plaza queda libre (provisional, dudas 17 y 18).
 - **Nunca se supera el límite de plazas** (como un hotel lleno): recepción ofrece otras semanas.
 
 ### Capacidad de plazas con vigencia por fechas (decidido)
@@ -49,10 +52,12 @@ Modelo orientativo: tabla `plan_capacity(plan_id, valid_from, valid_to null, sea
 - Recepción crea la cuenta del paciente semanas antes de su llegada. El paciente recibe un **enlace de invitación de un solo uso** y crea su contraseña (decidido).
 - **2FA obligatorio.**
   - Empleados: TOTP con app Authenticator (Microsoft o Google). Nunca email ni SMS.
+    - Si un empleado pierde el móvil, el admin le reinicia el TOTP y lo vuelve a configurar al entrar.
+    - El admin tiene además códigos de recuperación de un solo uso, por si es él quien lo pierde.
   - Pacientes (decidido):
     - Al activar la cuenta con la invitación, el paciente crea su contraseña y registra una passkey (huella/Face ID del móvil).
     - Inicio de sesión habitual: passkey (o contraseña + passkey).
-    - Recuperación por SMS al teléfono de su ficha: cambio de contraseña olvidada o móvil perdido (registrar passkey nueva).
+    - Recuperación por SMS al teléfono de su ficha: cambio de contraseña olvidada o móvil perdido (registrar passkey nueva). En V1 no se añaden más comprobaciones (decidido).
     - El coste de los SMS lo paga la empresa. Proveedor sugerido: 46elks (sueco) **(pendiente de confirmar)**.
 
 ## Mensajería (núcleo de la parte del paciente)
@@ -67,6 +72,7 @@ Objetivo: sustituir los correos que hoy reciben los pacientes (eventos, hotel, v
   - Escritos a mano en sueco, sin traducción.
   - Pueden enviarlos recepción y fisios.
 - **Aviso push** al paciente por cada mensaje nuevo. **Nunca por correo.**
+- En iPhone los avisos push solo funcionan con la PWA instalada en la pantalla de inicio. La activación de la cuenta incluye una guía para instalarla, y recepción ve qué pacientes no tienen los avisos activos.
 - Es una primera versión; la empresa aún no sabe bien qué quiere y se iterará. Funciones extra de mensajería cuentan poco para el TFG.
 
 ## Plan de ejercicios (PDF)
@@ -76,7 +82,7 @@ Objetivo: sustituir los correos que hoy reciben los pacientes (eventos, hotel, v
 - Fotos hechas con la cámara del móvil/tablet desde la app, o subidas después a mano.
 - Contenido del PDF, en sueco: logo, nombre del paciente, fecha, nombre del fisio; y por ejercicio título, descripción, series, repeticiones y foto.
 - Un paciente puede tener varios planes; los anteriores se conservan.
-- Se guardan en el perfil del paciente (el fisio accede siempre). Se envían al paciente solo si él quiere. El paciente puede descargarlos antes de que se borre su cuenta.
+- Se guardan en el perfil del paciente (el fisio accede siempre). El paciente le dice en persona al fisio si quiere recibirlo en el móvil; si es así, el fisio se lo envía. El paciente puede descargarlos antes de que se borre su cuenta.
 
 ## Retención de datos
 
