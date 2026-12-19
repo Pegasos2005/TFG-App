@@ -31,7 +31,7 @@ Resumen vivo de lo hablado con la empresa (diciembre de 2026). Lo marcado **(pen
 - Cada sesión tiene **planes**, cada uno con un nº de plazas. Las plazas cambian cada ~2 meses según el personal, y las reservas se hacen con meses de antelación.
 - Un plan es solo un nombre para clasificar clientes. Nombres reales **(pendientes de confirmar)**; en desarrollo se usan 8 planes inventados.
 - Un paciente pertenece a un único plan durante toda su estancia (provisional, duda 16). Puede quedarse varias semanas (fechaEntrada / fechaSalida).
-- Un paciente ocupa una plaza en cada sesión en la que esté al menos un día, aunque sea uno solo (provisional, duda 14).
+- Un paciente ocupa una plaza en cada sesión en la que esté al menos un día, aunque sea uno solo (provisional, duda 14). Lo normal es salir el martes; si sale el miércoles, ese día cuenta y ocupa plaza toda la semana nueva.
 - Un paciente pendiente de aprobación ya ocupa plaza. Si se deniega, se borra su ficha y la plaza queda libre (provisional, dudas 17 y 18).
 - **Nunca se supera el límite de plazas** (como un hotel lleno): recepción ofrece otras semanas.
 

@@ -19,7 +19,7 @@ Registro único de dudas: las que ya había con la empresa y las que vayan surgi
 | 8 | 2026-12-16 | Empresa | Qué cambios quieren respecto a su web como referencia de diseño. | |
 | 9 | 2026-12-16 | Empresa | ¿Tienen proveedor de hosting? Si no, ¿aceptan pagar un VPS en la UE? | Opciones: OVH, Hetzner, Lightsail Frankfurt. |
 | 12 | 2026-12-16 | Autor / empresa | Proveedores de SMS (46elks propuesto) y de email transaccional. | |
-| 14 | 2026-12-19 | Empresa | ¿Qué días entran y salen los pacientes? | Parece que pueden llegar en jueves; se puede registrar como miércoles. Provisional: un paciente ocupa la semana entera en cada sesión en la que esté al menos un día. |
+| 14 | 2026-12-19 | Empresa | ¿Qué días entran y salen los pacientes? | Parece que pueden llegar en jueves; se puede registrar como miércoles. Provisional: un paciente ocupa la semana entera en cada sesión en la que esté al menos un día. Lo normal es salir el martes; si sale el miércoles, ese día cuenta y ocupa plaza toda la semana nueva. |
 | 15 | 2026-12-19 | Empresa | ¿Un paciente puede tener varias estancias? | Provisional: no, una ficha = una estancia. |
 | 16 | 2026-12-19 | Empresa | ¿Un paciente puede cambiar de plan a mitad de estancia? | Provisional: no. |
 | 17 | 2026-12-19 | Empresa | ¿Ocupa plaza un paciente pendiente de aprobación? | Provisional: sí. Si se deniega, se borra la ficha y se libera la plaza. |
