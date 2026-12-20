@@ -25,7 +25,7 @@ Registro único de dudas: las que ya había con la empresa y las que vayan surgi
 | 17 | 2026-12-19 | Empresa | ¿Ocupa plaza un paciente pendiente de aprobación? | Provisional: sí. Si se deniega, se borra la ficha y se libera la plaza. |
 | 18 | 2026-12-19 | Empresa | ¿Interesa un registro de pacientes denegados, para no tener que reevaluar a alguien que vuelve a pedir plaza a los 2 meses? | No en V1. Habría que valorar el impacto RGPD de guardar datos de alguien denegado. |
 | 19 | 2026-12-19 | Tutor | Idioma del README y licencia del repositorio. | El código será libre y de uso libre; falta elegir la licencia (MIT, Apache-2.0…). Provisional: README en español, MIT. |
-| 20 | 2026-12-19 | Tutor | ¿Hay algún estándar para el flujo de git (ramas, pull requests o merge local)? | Provisional: ramas `feature/...` y merge local en `main`. |
+| 20 | 2026-12-19 | Tutor | ¿Hay algún estándar para el flujo de git (ramas, pull requests o merge local)? | Provisional: una rama por bloque de trabajo, numerada por orden (`01-hexagonal-architecture`, `02-...`), merge local `--no-ff` en `main` y las ramas no se borran, para conservar el historial. |
 | 21 | 2026-12-20 | Empresa | ¿Se puede mencionar el nombre de la empresa en el repositorio público? | Provisional: no; el proyecto usa el nombre genérico `rehab`. |
 | 22 | 2026-12-20 | Tutor | ¿Permiten las normas de la universidad vender a una empresa servicios (instalación, adaptación, alojamiento, mantenimiento) sobre el software del TFG publicado como código libre? | Ver la sección "Marca blanca y despliegue" de `requisitos.md`. |
 
