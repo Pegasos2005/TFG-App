@@ -13,6 +13,7 @@ import { BrandingService } from './core/branding/branding.service';
 import { LanguageService } from './core/i18n/language.service';
 import { AVAILABLE_LANGUAGES, DEFAULT_LANGUAGE } from './core/i18n/languages';
 import { TranslocoHttpLoader } from './core/i18n/transloco-loader';
+import { provideServiceWorker } from '@angular/service-worker';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -33,5 +34,9 @@ export const appConfig: ApplicationConfig = {
     // the wrong language or the generic brand.
     provideAppInitializer(() => inject(LanguageService).init()),
     provideAppInitializer(() => inject(BrandingService).load()),
+    provideServiceWorker('ngsw-worker.js', {
+      enabled: !isDevMode(),
+      registrationStrategy: 'registerWhenStable:30000',
+    }),
   ],
 };
