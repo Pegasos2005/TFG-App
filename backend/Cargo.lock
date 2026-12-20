@@ -5,3 +5,27 @@ version = 4
 [[package]]
 name = "rehab"
 version = "0.1.0"
+dependencies = [
+ "rehab-adapters",
+ "rehab-application",
+ "rehab-domain",
+]
+
+[[package]]
+name = "rehab-adapters"
+version = "0.1.0"
+dependencies = [
+ "rehab-application",
+ "rehab-domain",
+]
+
+[[package]]
+name = "rehab-application"
+version = "0.1.0"
+dependencies = [
+ "rehab-domain",
+]
+
+[[package]]
+name = "rehab-domain"
+version = "0.1.0"
