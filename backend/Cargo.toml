@@ -13,5 +13,15 @@ rehab-domain = { path = "crates/domain" }
 rehab-application = { path = "crates/application" }
 rehab-adapters = { path = "crates/adapters" }
 
+# External crates. Features enable only the parts of each library we use.
+axum = "0.8"
+tower-http = { version = "0.7", features = ["trace"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+anyhow = "1"
+
 [workspace.lints.rust]
 unsafe_code = "forbid"
