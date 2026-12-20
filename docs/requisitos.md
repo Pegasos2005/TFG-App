@@ -89,7 +89,17 @@ Objetivo: sustituir los correos que hoy reciben los pacientes (eventos, hotel, v
 - Tras la estancia se borran PDFs, fotos/vídeos, recomendaciones y mensajes. Plazo exacto **(pendiente de confirmar)**.
 - El perfil y los datos médicos se conservan. Plazo mínimo 10 años; el autor querría "para siempre", pero el RGPD no lo permite sin justificación: **(pendiente de confirmar** con el responsable de protección de datos de la empresa).
 
-## Infraestructura (fuera del cómputo del TFG)
+## Marca blanca y despliegue (decidido)
+
+El código del TFG es público, libre y genérico: no contiene el nombre, el logo ni ningún dato de la empresa. La empresa recibe la app como un despliegue con su marca.
+
+- **Repositorio público (`rehab`):** todo el código, con una marca genérica por defecto ("Rehab", logo de ejemplo, colores neutros).
+- **La marca entra por configuración, nunca por código:**
+  - Frontend: al arrancar lee `branding/config.json` (nombre, colores…) y usa el logo, los iconos de la PWA y el favicon de la misma carpeta.
+  - Backend: lo que necesite de la marca (nombre y logo del PDF, remitente de las invitaciones) lo lee de variables de entorno `BRAND_*`, con valores genéricos por defecto.
+- **Repositorio privado de despliegue (más adelante, fuera del TFG):** sin código. Solo `docker-compose.yml` que usa las imágenes Docker versionadas del repositorio público, la carpeta `branding/` real (que se monta encima de la genérica) y la documentación de despliegue. Los secretos (`.env`) solo viven en el servidor.
+- Actualizar la empresa a una versión nueva consiste en cambiar el número de versión de las imágenes en el repositorio privado.
+
 
 - Docker Compose (decidido).
 - VPS en la UE; proveedor **(pendiente de confirmar)**. Opciones barajadas: OVH, Hetzner, AWS Lightsail Frankfurt. Para empezar basta 1 vCPU / 2 GB.
