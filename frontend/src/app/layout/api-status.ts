@@ -1,5 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { TranslocoDirective } from '@jsverse/transloco';
 import { HealthService } from '../core/api/health.service';
 
 export type ApiState = 'checking' | 'ok' | 'degraded' | 'offline';
@@ -7,6 +8,7 @@ export type ApiState = 'checking' | 'ok' | 'degraded' | 'offline';
 /** Small badge that shows whether the backend (and its database) answers. */
 @Component({
   selector: 'app-api-status',
+  imports: [TranslocoDirective],
   templateUrl: './api-status.html',
   styleUrl: './api-status.scss',
 })

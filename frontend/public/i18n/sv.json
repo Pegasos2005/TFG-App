@@ -1,0 +1,11 @@
+{
+  "language": {
+    "label": "Språk"
+  },
+  "apiStatus": {
+    "checking": "API: kontrollerar…",
+    "ok": "API: ansluten",
+    "degraded": "API: databasen svarar inte",
+    "offline": "API: ingen anslutning"
+  }
+}

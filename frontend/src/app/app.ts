@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ApiStatus } from './layout/api-status';
+import { LanguageSelect } from './layout/language-select';
 
 @Component({
-  imports: [RouterOutlet, ApiStatus],
+  imports: [RouterOutlet, ApiStatus, LanguageSelect],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

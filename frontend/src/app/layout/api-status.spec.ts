@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { translocoTesting } from '../../testing/transloco-testing';
 import { ApiStatus } from './api-status';
 
 describe('ApiStatus', () => {
@@ -8,7 +9,7 @@ describe('ApiStatus', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [ApiStatus],
+      imports: [ApiStatus, translocoTesting()],
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);
@@ -16,17 +17,23 @@ describe('ApiStatus', () => {
 
   afterEach(() => http.verify());
 
-  /** Renders the badge, answers the health request with `respond` and returns its CSS classes. */
-  async function stateAfter(respond: (request: ReturnType<typeof http.expectOne>) => void) {
+  /** Renders the badge, answers the health request with `respond` and returns the badge. */
+  async function badgeAfter(respond: (request: ReturnType<typeof http.expectOne>) => void) {
     const fixture = TestBed.createComponent(ApiStatus);
     fixture.detectChanges();
     respond(http.expectOne('/api/health'));
     await fixture.whenStable();
-    return (fixture.nativeElement as HTMLElement).querySelector('.api-status')!.className;
+    return (fixture.nativeElement as HTMLElement).querySelector('.api-status')!;
+  }
+
+  async function stateAfter(respond: (request: ReturnType<typeof http.expectOne>) => void) {
+    return (await badgeAfter(respond)).className;
   }
 
   it('shows ok when the backend answers', async () => {
-    expect(await stateAfter((r) => r.flush({ status: 'ok', database: 'ok' }))).toContain('ok');
+    const badge = await badgeAfter((r) => r.flush({ status: 'ok', database: 'ok' }));
+    expect(badge.className).toContain('ok');
+    expect(badge.textContent).toContain('API: ansluten');
   });
 
   it('shows degraded on 503 (database down)', async () => {
