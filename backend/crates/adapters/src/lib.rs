@@ -4,3 +4,4 @@
 //! push notifications, PDF). Nothing outside this crate depends on those libraries.
 
 pub mod http;
+pub mod postgres;

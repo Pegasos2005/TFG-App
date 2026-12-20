@@ -15,12 +15,24 @@ async fn main() -> anyhow::Result<()> {
     init_tracing();
 
     let config = Config::from_env()?;
+
+    // Fail fast: without a database the app is useless, so better a clear error now
+    // than half-working requests later.
+    let pool = rehab_adapters::postgres::connect(&config.database_url)
+        .await
+        .context("cannot connect to the database (is `docker compose up -d` running?)")?;
+    rehab_adapters::postgres::run_migrations(&pool)
+        .await
+        .context("cannot apply database migrations")?;
+    tracing::info!("database ready");
+
     let listener = TcpListener::bind(config.bind_addr)
         .await
         .with_context(|| format!("cannot listen on {}", config.bind_addr))?;
     tracing::info!("listening on http://{}", config.bind_addr);
 
-    rehab_adapters::http::serve(listener, shutdown_signal()).await?;
+    let state = rehab_adapters::http::AppState { pool };
+    rehab_adapters::http::serve(listener, state, shutdown_signal()).await?;
 
     tracing::info!("server stopped");
     Ok(())
