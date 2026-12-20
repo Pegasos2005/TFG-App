@@ -17,3 +17,7 @@ tokio.workspace = true
 sqlx.workspace = true
 tracing.workspace = true
 anyhow.workspace = true
+
+[dev-dependencies]
+tower.workspace = true
+serde_json.workspace = true

@@ -23,6 +23,9 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 dotenvy = "0.15"
 anyhow = "1"
 # No TLS: the database is only reachable inside the Docker network (and on localhost in development).
+# Test-only.
+tower = { version = "0.5", features = ["util"] }
+serde_json = "1"
 sqlx = { version = "0.9", default-features = false, features = ["postgres", "runtime-tokio", "macros", "migrate"] }
 
 [workspace.lints.rust]

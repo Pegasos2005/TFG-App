@@ -91,3 +91,72 @@ impl From<sqlx::Error> for ApiError {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Runs `into_response` and returns the status and the parsed JSON body.
+    async fn render(error: ApiError) -> (StatusCode, serde_json::Value) {
+        let response = error.into_response();
+        let status = response.status();
+        let bytes = axum::body::to_bytes(response.into_body(), usize::MAX)
+            .await
+            .unwrap();
+        (status, serde_json::from_slice(&bytes).unwrap())
+    }
+
+    #[tokio::test]
+    async fn maps_each_variant_to_status_and_code() {
+        let cases = [
+            (ApiError::NotFound, StatusCode::NOT_FOUND, "not_found"),
+            (
+                ApiError::Validation("bad".into()),
+                StatusCode::BAD_REQUEST,
+                "validation",
+            ),
+            (
+                ApiError::Unauthorized,
+                StatusCode::UNAUTHORIZED,
+                "unauthorized",
+            ),
+            (ApiError::Forbidden, StatusCode::FORBIDDEN, "forbidden"),
+            (
+                ApiError::Conflict("full".into()),
+                StatusCode::CONFLICT,
+                "conflict",
+            ),
+        ];
+
+        for (error, expected_status, expected_code) in cases {
+            let (status, body) = render(error).await;
+            assert_eq!(status, expected_status);
+            assert_eq!(body["error"]["code"], expected_code);
+        }
+    }
+
+    #[tokio::test]
+    async fn keeps_the_message_of_client_errors() {
+        let (_, body) = render(ApiError::Conflict("no seats left".into())).await;
+
+        assert_eq!(body["error"]["message"], "no seats left");
+    }
+
+    #[tokio::test]
+    async fn internal_error_does_not_leak_details() {
+        let secret = "patient 19900101-1234 not found in table x";
+        let (status, body) = render(ApiError::Internal(anyhow::anyhow!(secret))).await;
+
+        assert_eq!(status, StatusCode::INTERNAL_SERVER_ERROR);
+        assert_eq!(body["error"]["code"], "internal");
+        assert!(!body.to_string().contains("19900101"));
+    }
+
+    #[test]
+    fn row_not_found_becomes_not_found() {
+        assert!(matches!(
+            ApiError::from(sqlx::Error::RowNotFound),
+            ApiError::NotFound
+        ));
+    }
+}

@@ -973,8 +973,10 @@ dependencies = [
  "rehab-application",
  "rehab-domain",
  "serde",
+ "serde_json",
  "sqlx",
  "tokio",
+ "tower",
  "tower-http",
  "tracing",
 ]
