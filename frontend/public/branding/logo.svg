@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rehab">
+  <!-- Generic placeholder logo: a person inside a rounded square. -->
+  <rect width="64" height="64" rx="14" fill="#bae6fd"/>
+  <circle cx="32" cy="22" r="8" fill="#0c4a6e"/>
+  <path d="M16 50c2-10 8-15 16-15s14 5 16 15" fill="none" stroke="#0c4a6e" stroke-width="6" stroke-linecap="round"/>
+</svg>

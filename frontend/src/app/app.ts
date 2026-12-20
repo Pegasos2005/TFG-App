@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { BrandingService } from './core/branding/branding.service';
 import { ApiStatus } from './layout/api-status';
 import { LanguageSelect } from './layout/language-select';
 
@@ -9,4 +10,6 @@ import { LanguageSelect } from './layout/language-select';
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {}
+export class App {
+  protected readonly branding = inject(BrandingService).branding;
+}

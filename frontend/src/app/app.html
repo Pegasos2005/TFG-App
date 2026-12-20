@@ -1,5 +1,9 @@
 <header class="app-header">
-  <span class="brand">Rehab</span>
+  <span class="brand">
+    <!-- Empty alt: the name is written right next to it. -->
+    <img class="brand-logo" [src]="branding().logoUrl" alt="" />
+    {{ branding().name }}
+  </span>
   <div class="header-actions">
     <app-api-status />
     <app-language-select />

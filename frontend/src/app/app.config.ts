@@ -9,6 +9,7 @@ import {
 import { provideRouter } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { routes } from './app.routes';
+import { BrandingService } from './core/branding/branding.service';
 import { LanguageService } from './core/i18n/language.service';
 import { AVAILABLE_LANGUAGES, DEFAULT_LANGUAGE } from './core/i18n/languages';
 import { TranslocoHttpLoader } from './core/i18n/transloco-loader';
@@ -28,7 +29,9 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
-    // Runs before the first render, so the page never flashes in the wrong language.
+    // Initializers run before the first render, so the page never flashes with
+    // the wrong language or the generic brand.
     provideAppInitializer(() => inject(LanguageService).init()),
+    provideAppInitializer(() => inject(BrandingService).load()),
   ],
 };

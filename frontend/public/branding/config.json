@@ -1,0 +1,9 @@
+{
+  "name": "Rehab",
+  "logoUrl": "/branding/logo.svg",
+  "colors": {
+    "primary": "#e0f2fe",
+    "onPrimary": "#0c4a6e",
+    "accent": "#0284c7"
+  }
+}

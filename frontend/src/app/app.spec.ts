@@ -21,5 +21,6 @@ describe('App', () => {
     expect(element.querySelector('.app-header')).toBeTruthy();
     expect(element.querySelector('app-api-status')).toBeTruthy();
     expect(element.querySelector('app-language-select select')).toBeTruthy();
+    expect(element.querySelector('.brand')?.textContent).toContain('Rehab');
   });
 });
