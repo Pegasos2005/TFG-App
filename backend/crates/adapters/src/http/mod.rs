@@ -1,6 +1,9 @@
 //! HTTP adapter (Axum): routes, handlers and the request/response JSON types.
 
+mod error;
 mod health;
+
+pub use error::ApiError;
 
 use axum::{Router, routing::get};
 use sqlx::PgPool;
@@ -29,7 +32,10 @@ pub async fn serve(
 /// Builds the whole HTTP API. Every route lives under `/api`, so the frontend
 /// can proxy (or serve) it from the same origin.
 pub fn router(state: AppState) -> Router {
-    let api = Router::new().route("/health", get(health::health));
+    let api = Router::new()
+        .route("/health", get(health::health))
+        // Unknown `/api/...` paths answer with the same JSON error format.
+        .fallback(|| async { ApiError::NotFound });
 
     Router::new()
         .nest("/api", api)
