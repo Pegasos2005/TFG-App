@@ -1,0 +1,11 @@
+{
+  "language": {
+    "label": "Idioma"
+  },
+  "apiStatus": {
+    "checking": "API: comprobando…",
+    "ok": "API: conectada",
+    "degraded": "API: la base de datos no responde",
+    "offline": "API: sin conexión"
+  }
+}

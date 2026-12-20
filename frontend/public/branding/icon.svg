@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Source of the generic PWA icons and favicon. Full-bleed square, with the
+       figure inside the central 80% "safe zone" so it also works as a maskable icon. -->
+  <rect width="512" height="512" fill="#bae6fd"/>
+  <circle cx="256" cy="196" r="56" fill="#0c4a6e"/>
+  <path d="M146 380c14-70 56-105 110-105s96 35 110 105" fill="none" stroke="#0c4a6e" stroke-width="42" stroke-linecap="round"/>
+</svg>

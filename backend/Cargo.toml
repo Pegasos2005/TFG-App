@@ -1,8 +1,32 @@
-# Workspace root: like a multi-module parent pom. Each crate under crates/ is a module.
+# Workspace root: like a multi-module parent pom.
 [workspace]
 resolver = "3"
-members = ["crates/app"]
+members = ["crates/*"]
 
 [workspace.package]
 edition = "2024"
 publish = false
+
+# Internal crates, declared once so members just write `rehab-domain.workspace = true`.
+[workspace.dependencies]
+rehab-domain = { path = "crates/domain" }
+rehab-application = { path = "crates/application" }
+rehab-adapters = { path = "crates/adapters" }
+
+# External crates. Features enable only the parts of each library we use.
+axum = "0.8"
+tower-http = { version = "0.7", features = ["trace"] }
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+anyhow = "1"
+# No TLS: the database is only reachable inside the Docker network (and on localhost in development).
+# Test-only.
+tower = { version = "0.5", features = ["util"] }
+serde_json = "1"
+sqlx = { version = "0.9", default-features = false, features = ["postgres", "runtime-tokio", "macros", "migrate"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"

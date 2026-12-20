@@ -1,13 +1,22 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Frontend</title>
-  <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-</head>
-<body>
-  <app-root></app-root>
-</body>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rehab</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e0f2fe" />
+    <!-- Everything brand-specific lives in /branding, which each deployment can replace. -->
+    <link rel="icon" type="image/x-icon" href="branding/favicon.ico" />
+    <link rel="apple-touch-icon" href="branding/icons/icon-192x192.png" />
+    <link rel="manifest" href="branding/manifest.webmanifest" />
+  </head>
+  <body>
+    <app-root></app-root>
+    <!-- Static text: translations need JavaScript, so both languages are shown. -->
+    <noscript
+      >Aktivera JavaScript för att använda appen. / Activa JavaScript para usar la
+      aplicación.</noscript
+    >
+  </body>
 </html>
